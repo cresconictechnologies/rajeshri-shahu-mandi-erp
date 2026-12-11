@@ -1,5 +1,5 @@
 // Progressive Web App Service Worker for Rajarshi Shahu Mandi ERP
-const CACHE_NAME = 'mandi-erp-pwa-v2';
+const CACHE_NAME = 'mandi-erp-pwa-v3';
 const ASSETS_TO_CACHE = [
   '/',
   '/login',
@@ -15,6 +15,7 @@ const ASSETS_TO_CACHE = [
   '/manifest.json',
   '/static/manifest.json',
   '/static/theme.css',
+  '/static/js/pwa_install.js',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/static/icons/icon-192.png',

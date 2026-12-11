@@ -7,6 +7,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
+  "prefer_related_applications": false,
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "categories": [
@@ -16,16 +17,28 @@
   ],
   "icons": [
     {
-      "src": "/static/icons/icon-192.png",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/static/icons/icon-512.png",
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
@@ -36,7 +49,7 @@
       "url": "/login",
       "icons": [
         {
-          "src": "/static/icons/icon-192.png",
+          "src": "/icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -48,7 +61,7 @@
       "url": "/admin",
       "icons": [
         {
-          "src": "/static/icons/icon-192.png",
+          "src": "/icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -60,7 +73,7 @@
       "url": "/accounts",
       "icons": [
         {
-          "src": "/static/icons/icon-192.png",
+          "src": "/icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -72,7 +85,7 @@
       "url": "/portal",
       "icons": [
         {
-          "src": "/static/icons/icon-192.png",
+          "src": "/icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -84,7 +97,7 @@
       "url": "/app",
       "icons": [
         {
-          "src": "/static/icons/icon-192.png",
+          "src": "/icons/icon-192.png",
           "sizes": "192x192"
         }
       ]

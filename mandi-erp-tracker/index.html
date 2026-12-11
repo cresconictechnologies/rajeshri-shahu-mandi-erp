@@ -30,6 +30,10 @@
     <meta property="twitter:image" content="https://mandi-erp-tracker.vercel.app/icons/icon-512.png">
 
     <!-- Web App & PWA Manifest -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Rajarshi ERP">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#059669">
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -993,5 +997,6 @@
         window.location.href = '/login?redirect=' + encodeURIComponent(targetUrl || '/portal');
     }
 </script>
+<script src="/static/js/pwa_install.js"></script>
 </body>
 </html>

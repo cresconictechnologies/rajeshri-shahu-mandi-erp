@@ -27,6 +27,7 @@
     <!-- PWA Web App Manifest & Mobile/Desktop Meta -->
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Rajarshi ERP">
@@ -7706,32 +7707,8 @@ window.onload = function() {
     </div>
 </div>
 
+<script src="/static/js/pwa_install.js"></script>
 <script>
-// Progressive Web App (PWA) Desktop Install & Service Worker Logic
-let pwaDeferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    pwaDeferredPrompt = e;
-    const btn = document.getElementById('btnInstallPwaPortal');
-    if (btn) {
-        btn.style.display = 'inline-flex';
-        btn.style.background = '#2563eb';
-        btn.style.color = '#ffffff';
-        btn.style.borderColor = '#1d4ed8';
-    }
-});
-
-window.addEventListener('appinstalled', () => {
-    pwaDeferredPrompt = null;
-    const btn = document.getElementById('btnInstallPwaPortal');
-    if (btn) {
-        btn.innerHTML = '<span>✅</span> Installed';
-        btn.style.background = '#ecfdf5';
-        btn.style.color = '#065f46';
-        btn.style.borderColor = '#a7f3d0';
-    }
-});
-
 // Top-Level Real-Time Dynamic Date Setter (Always runs on every browser / device)
 function applyRealtimeTodayDates() {
     const todayStr = new Date().toLocaleDateString('en-CA');
@@ -7772,45 +7749,6 @@ async function deleteQcTicket(ticketNo) {
     }
 }
 window.deleteQcTicket = deleteQcTicket;
-
-// Check if already running in standalone desktop mode
-if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-    window.addEventListener('DOMContentLoaded', () => {
-        const btn = document.getElementById('btnInstallPwaPortal');
-        if (btn) {
-            btn.innerHTML = '<span>✅</span> Desktop App';
-            btn.style.background = '#ecfdf5';
-            btn.style.color = '#065f46';
-            btn.style.borderColor = '#a7f3d0';
-        }
-    });
-}
-
-function handlePwaInstallClick() {
-    if (pwaDeferredPrompt) {
-        pwaDeferredPrompt.prompt();
-        pwaDeferredPrompt.userChoice.then((result) => {
-            if (result.outcome === 'accepted') {
-                console.log('Rajarshi ERP PWA desktop installed');
-            }
-            pwaDeferredPrompt = null;
-        });
-    } else {
-        const modal = document.getElementById('pwaHelpModal');
-        if (modal) modal.style.display = 'flex';
-        else alert('To install Rajarshi ERP on this computer:\n\n• In Chrome/Brave: Click the Install icon in the address bar.\n• In Edge: Click Menu (...) → Apps → Install this site as an app.');
-    }
-}
-
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').then((reg) => {
-            console.log('Rajarshi ERP SW registered:', reg.scope);
-        }).catch((err) => {
-            console.warn('SW register notice:', err);
-        });
-    });
-}
 
 // Subtab Navigation & Helper Functions
 function showSubTab(tabId, btn) {
